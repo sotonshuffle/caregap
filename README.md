@@ -4,6 +4,8 @@
 
 CareGap is a care-completion engine. It works out why essential care is not happening for a patient, calculates the most practical way to deliver that care using the staff, equipment and services a practice actually has, and tracks every requirement until the result is back and clinically reviewed.
 
+![CareGap landing page](docs/preview.png)
+
 This repository is a working front-end prototype and a rebuilt product brief. All patients, practices and figures are fictional. No clinical logic is implemented and no clinical claims are made.
 
 ---
