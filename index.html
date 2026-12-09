@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareGap — from outstanding care to a plan that gets delivered</title>
+<meta name="description" content="CareGap is an intelligent care-completion engine. It finds why essential care is not happening, calculates the most practical way to deliver it, and tracks every requirement until it is clinically reviewed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1f2a'/><rect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23fbf9f5' stroke-width='1.6' stroke-dasharray='0 6'/><circle cx='23' cy='16' r='3' fill='%230c6b5d'/></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="mark"></span>CareGap</a>
+    <div class="nav-links">
+      <a href="#problem">The problem</a>
+      <a href="#product">Product</a>
+      <a href="#engine">Engine</a>
+      <a href="#safety">Safety</a>
+      <a href="#questions">Questions</a>
+      <a class="nav-cta" href="#product">Open the demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Care-completion engine · working prototype</p>
+        <h1>From outstanding care to a plan that <em>actually gets delivered.</em></h1>
+        <p class="hero-lede">CareGap finds out why essential care is not happening, calculates the most practical way to deliver it with the people and equipment a practice actually has, and tracks every requirement until the result is back and clinically reviewed.</p>
+        <div class="hero-meta">
+          <span class="pill"><span class="dot"></span>Prototype, fictional patient data</span>
+          <span class="pill warn"><span class="dot"></span>Clinician approval at every step</span>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <p class="kicker">The thesis</p>
+        <p>Reminding someone to do something they cannot physically do is not an intervention.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap strip-inner">
+    <div class="strip-cell">
+      <span class="n">9</span>
+      <span class="l">NICE diabetes care processes, each one a separate requirement</span>
+    </div>
+    <div class="strip-cell">
+      <span class="n">1</span>
+      <span class="l">Patient journey needed after consolidation, instead of four</span>
+    </div>
+    <div class="strip-cell">
+      <span class="n bad">74</span>
+      <span class="l">Patients in the demo practice with no confirmed completion route</span>
+    </div>
+    <div class="strip-cell">
+      <span class="n">6</span>
+      <span class="l">States between needed and closed. Booked is not complete</span>
+    </div>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">01 · The problem</p>
+        <h2>Healthcare records what did not happen. It rarely records why.</h2>
+      </div>
+      <div>
+        <p>Primary care is reasonably good at identifying what care a patient needs. It is much less good at making sure patients who face practical barriers actually receive it. The gap is not clinical knowledge. It is delivery.</p>
+        <p>Existing systems count outstanding tasks. They do not ask whether a realistic route to completion exists.</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>“It is recorded as a missed appointment, which looks like a choice.”</p>
+      <div class="src">The sentence the whole product is built around. Non-attendance is often an access failure, not a motivation failure.</div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card">
+        <span class="num">A</span>
+        <h3>Booked is not delivered</h3>
+        <p>Most workflows stop at booking or attendance. The clinical requirement is only met when the result is back and someone has looked at it.</p>
+      </div>
+      <div class="card">
+        <span class="num">B</span>
+        <h3>Different care needs different resources</h3>
+        <p>Bloods need phlebotomy. Foot checks need trained competence. Retinal screening needs imaging. Grouping them is an optimisation problem, not a diary problem.</p>
+      </div>
+      <div class="card">
+        <span class="num">C</span>
+        <h3>No one owns the barrier</h3>
+        <p>When a patient cannot travel, the task sits in a queue with no named owner and no plan. It quietly ages until it is re-recorded as another missed appointment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="product">
+  <div class="wrap">
+    <div class="demo-head">
+      <div>
+        <p class="eyebrow">02 · The product, working</p>
+        <h2 style="max-width:18ch">Follow Ray from missed care to a delivered plan.</h2>
+        <p>Five screens, one patient. Click through the tabs in order. Every figure is illustrative and every plan needs a clinician.</p>
+      </div>
+      <button class="btn ghost" id="reset-demo" type="button">Reset demo</button>
+    </div>
+
+    <div class="app">
+      <div class="app-bar">
+        <div class="who">
+          <b>Millbrook Surgery</b> · PCN 04 · prototype
+        </div>
+        <div class="spacer"></div>
+        <span class="tiny-tag">Illustrative data</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="practice" role="tab"><span class="step">1</span>Practice</button>
+        <button class="tab" data-tab="barrier" role="tab"><span class="step">2</span>Barrier check-in</button>
+        <button class="tab" data-tab="plan" role="tab"><span class="step">3</span>Planning engine</button>
+        <button class="tab" data-tab="approve" role="tab"><span class="step">4</span>Clinician approval</button>
+        <button class="tab" data-tab="track" role="tab"><span class="step">5</span>Completion tracker</button>
+      </div>
+
+      <!-- 1. PRACTICE -->
+      <div class="panel active" id="panel-practice" role="tabpanel">
+        <h4>Practice overview</h4>
+        <div class="metrics">
+          <div class="metric"><span class="v">216</span><span class="k">Patients with an identified mobility barrier</span></div>
+          <div class="metric hot"><span class="v" id="m-noroute">74</span><span class="k">Without a confirmed completion route</span></div>
+          <div class="metric"><span class="v">142</span><span class="k">With an actionable delivery plan</span></div>
+          <div class="metric"><span class="v">38</span><span class="k">Awaiting a result or clinical review</span></div>
+        </div>
+
+        <h4>Patients requiring intervention</h4>
+        <div class="queue">
+          <div class="queue-row">
+            <div class="nm">Patient A <small>71 · retinal screening outstanding</small></div>
+            <div class="why"><span class="tag">No route</span>Transport barrier. Two failed invitations, no accessible site identified.</div>
+            <button class="btn ghost sm" type="button" disabled>Review</button>
+          </div>
+          <div class="queue-row">
+            <div class="nm">Patient B <small>66 · home visit required</small></div>
+            <div class="why"><span class="tag">No route</span>Home visit required, no suitable clinician allocated.</div>
+            <button class="btn ghost sm" type="button" disabled>Review</button>
+          </div>
+          <div class="queue-row ray">
+            <div class="nm">Ray M. <small>68 · 11 outstanding requirements</small></div>
+            <div class="why"><span class="tag">No route</span>Mobility limitation, no car, medication access difficulty reported. No delivery plan exists.</div>
+            <button class="btn sm" type="button" data-goto="barrier">Open Ray</button>
+          </div>
+        </div>
+        <p class="note-line">Definitions matter. “No confirmed route” means no booking, no named owner and no documented clinical decision. A patient can appear in one category only.</p>
+      </div>
+
+      <!-- 2. BARRIER -->
+      <div class="panel" id="panel-barrier" role="tabpanel">
+        <div class="checkin">
+          <div>
+            <div class="phone">
+              <div class="phone-screen" id="transcript">
+                <div class="phone-top"><span>CareGap check-in</span><span>09:12</span></div>
+                <div class="msg sys">Ray M. · 68 · diabetes, hypertension, osteoarthritis</div>
+                <div class="msg bot">Morning Ray. It's the surgery's check-in. Three things are still outstanding on your annual review. Is now an okay time?</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn sm" type="button" id="play-checkin">Play the check-in</button>
+              <button class="btn ghost sm" type="button" id="redflag-btn">Test a red flag</button>
+            </div>
+          </div>
+          <div>
+            <h4>Extracted barriers · auditable against the patient's words</h4>
+            <div class="extract">
+              <div class="extract-head"><span>Structured output</span><span id="extract-state">Waiting</span></div>
+              <div id="barrier-list"><div class="empty-note">Play the check-in to see what the AI extracts, and the exact sentence each item came from.</div></div>
+            </div>
+            <div class="redflag" id="redflag-panel" style="display:none">
+              <h5>Urgent symptom pathway triggered</h5>
+              <ol>
+                <li>The check-in stops. It does not continue collecting routine answers.</li>
+                <li>Ray is given clinically approved urgent instructions on screen and by voice: call 999 now if the pain is current, central, or spreading.</li>
+                <li>The practice receives a time-stamped alert with a named clinician owner, not a queue item.</li>
+                <li>The transcript, the symptom wording and the advice given are retained for review.</li>
+              </ol>
+            </div>
+            <p class="note-line" id="barrier-foot">Barrier extraction is AI interpretation. It never creates a clinical requirement, and it never decides urgency. Medication is confirmed against the authorised record before any action is taken.</p>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" data-goto="plan" id="to-plan" disabled>Continue to planning engine</button>
+        </div>
+      </div>
+
+      <!-- 3. PLAN -->
+      <div class="panel" id="panel-plan" role="tabpanel">
+        <div class="plan-grid">
+          <div>
+            <h4>Care-completion options for Ray</h4>
+            <div class="constraint-banner" id="constraint">
+              Four clinical activities could be completed in one visit, but no available practitioner holds all the required competencies. The engine will not propose a consolidated visit it cannot staff.
+            </div>
+
+            <div class="option rec" id="opt-a">
+              <div class="option-top"><h5>Option A · Consolidated home visit</h5><span class="badge">Recommended</span></div>
+              <div class="journeys">1 home visit + 1 trip</div>
+              <ul>
+                <li>Home visit, 45 min: bloods (HbA1c, lipids, creatinine), blood pressure, foot surveillance, arthritis and mobility assessment, BMI and smoking status</li>
+                <li>Remote medication review, 15 min phone call</li>
+                <li>Urine ACR kit posted, with the specimen instructions from the requesting laboratory</li>
+                <li>Retinal screening at an accessible community site, mobile service availability checked</li>
+              </ul>
+            </div>
+
+            <div class="option" id="opt-c" style="display:none">
+              <div class="option-top"><h5>Option C · Competency-split visits</h5><span class="badge muted">Feasible now</span></div>
+              <div class="journeys">2 home visits + 1 trip</div>
+              <ul>
+                <li>Visit 1, HCA: bloods, blood pressure, BMI, smoking status</li>
+                <li>Visit 2, practice nurse: foot surveillance, arthritis and mobility assessment</li>
+                <li>Remote medication review, urine kit, accessible retinal screening as Option A</li>
+              </ul>
+            </div>
+
+            <div class="option" id="opt-b">
+              <div class="option-top"><h5>Option B · Separate clinical appointments</h5><span class="badge muted">Not selected</span></div>
+              <div class="journeys">4 patient journeys</div>
+              <ul>
+                <li>Blood test appointment, practice nurse examination, GP mobility assessment</li>
+                <li>Higher travel burden against a 50 m walk limit and no car</li>
+                <li>Four slots, duplicated administration, three staff members</li>
+              </ul>
+            </div>
+
+            <div class="toggle-row">
+              <label for="rota">Simulate: remove the advanced nurse practitioner from Thursday's rota</label>
+              <input class="switch" type="checkbox" id="rota">
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-box">
+              <h5>Why Option A</h5>
+              <dl class="kv">
+                <dt>Patient journeys</dt><dd>1, against 4 for separate appointments</dd>
+                <dt>Competencies</dt><dd>All held by one available practitioner</dd>
+                <dt>Equipment</dt><dd>Phlebotomy kit, BP cuff, foot monofilament and Doppler on the visit trolley</dd>
+                <dt>Clinical timing</dt><dd>HbA1c and urine ACR are annual processes, both overdue</dd>
+                <dt>Staff time</dt><dd>45 min visit replaces three appointments and two travel handovers</dd>
+                <dt>Likely completion</dt><dd>High. No journey depends on Ray leaving home except screening</dd>
+              </dl>
+            </div>
+
+            <div class="panel-box">
+              <h5>Constraints applied</h5>
+              <div class="chips">
+                <span class="chip warn">50 m walk limit</span>
+                <span class="chip warn">No car</span>
+                <span class="chip">Prefers mornings</span>
+                <span class="chip">Foot check: trained practitioner</span>
+                <span class="chip">MSK: assessment skills</span>
+                <span class="chip">Bloods: phlebotomy</span>
+                <span class="chip">Screening: specialist imaging</span>
+                <span class="chip">Annual process deadlines</span>
+              </div>
+            </div>
+
+            <div class="panel-box">
+              <h5>Assumptions, stated openly</h5>
+              <p style="font-size:.84rem;color:var(--ink-2);margin:0">Ray is at home on Thursday morning. The pharmacy can deliver within 48 hours. The screening service accepts a referral to an accessible site. Medication identity is confirmed against the authorised record before any prescription action.</p>
+            </div>
+
+            <div class="panel-box" style="border-color:#e6e1d6">
+              <h5>Requires human approval</h5>
+              <p style="font-size:.84rem;color:var(--ink-2);margin:0">The engine proposes. It does not book, prescribe or decide urgency. A clinician approves, changes or rejects this plan, and the reason is recorded.</p>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" data-goto="approve">Send to clinician review</button>
+        </div>
+      </div>
+
+      <!-- 4. APPROVE -->
+      <div class="panel" id="panel-approve" role="tabpanel">
+        <div class="approval">
+          <div>
+            <h4>Plan for approval · Ray M., 68</h4>
+            <div class="panel-box" style="background:#fff">
+              <dl class="kv">
+                <dt>Proposed plan</dt><dd>Consolidated home visit + remote medication review + urine kit + accessible retinal screening</dd>
+                <dt>Requirements covered</dt><dd>11 of 11</dd>
+                <dt>Patient journeys</dt><dd>1 (retinal screening only)</dd>
+                <dt>Lead</dt><dd>Nurse A. Okafor, ANP · Thursday 10:20</dd>
+                <dt>Named owner for screening</dt><dd>Practice care coordinator</dd>
+                <dt>Clinical sign-off</dt><dd>Required before booking</dd>
+              </dl>
+            </div>
+            <div class="panel-box" style="background:#fff">
+              <h5>What the clinician can change</h5>
+              <div class="chips">
+                <span class="chip">Reassign practitioner</span>
+                <span class="chip">Split the visit</span>
+                <span class="chip">Change the route</span>
+                <span class="chip">Defer with a reason</span>
+                <span class="chip">Decline as not appropriate</span>
+              </div>
+              <p style="font-size:.82rem;color:var(--ink-3);margin:12px 0 0">Any change is written to the audit trail with the clinician's reason. The engine's original proposal is never overwritten.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="button" id="approve-btn">Approve plan</button>
+              <button class="btn ghost" type="button" id="modify-btn">Request a change</button>
+            </div>
+          </div>
+          <div>
+            <h4>Audit trail</h4>
+            <div class="audit" id="audit">
+              <div class="audit-item">
+                <span class="t">09:12 · Check-in</span>
+                Patient reported medication access and mobility barriers. Extracted, not yet verified.
+              </div>
+              <div class="audit-item">
+                <span class="t">09:14 · Engine</span>
+                Plan generated from 11 requirements, 5 competencies, 1 available practitioner slot.
+              </div>
+              <div class="audit-item pending">
+                <span class="t">Pending · Clinician</span>
+                Approval required. No booking exists yet.
+              </div>
+            </div>
+            <p class="note-line" id="approve-note">Approving does not complete anything. It creates a route, an owner and a booking.</p>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" data-goto="track" id="to-track" disabled>See what happens next</button>
+        </div>
+      </div>
+
+      <!-- 5. TRACK -->
+      <div class="panel" id="panel-track" role="tabpanel">
+        <h4>Completion tracker · Ray M.</h4>
+        <div class="summary-row">
+          <div class="s"><span class="v" id="s-closed">0/11</span><span class="k">Requirements clinically reviewed</span></div>
+          <div class="s"><span class="v" id="s-noroute">11</span><span class="k">With no confirmed route</span></div>
+          <div class="s"><span class="v" id="s-journeys">0</span><span class="k">Patient journeys made</span></div>
+          <div class="s"><span class="v">1</span><span class="k">Home visit, 4 activities</span></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th>Route</th>
+                <th>Needed → Closed</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody id="track-body"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="advance-btn">Advance 7 days</button>
+          <button class="btn ghost" type="button" id="resolve-btn">Resolve the screening route</button>
+        </div>
+        <p class="note-line">The tracker will not close a requirement on a booking or an attendance. It closes when the result is back and a clinician has reviewed it. Where a result is abnormal, the requirement moves to review, not to closed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="engine">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">03 · The engine</p>
+        <h2>The intelligence is in the calculation, not the chatbot.</h2>
+      </div>
+      <div>
+        <p>Three layers, deliberately separated. Language models are good at understanding what a patient says and explaining a recommendation. They are not a safe place to hold clinical rules, competencies or urgency.</p>
+      </div>
+    </div>
+
+    <table class="layers">
+      <thead>
+        <tr><th>Layer</th><th>Responsibility</th><th>What it must never do</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI interpretation</td>
+          <td>Turn a free-text patient answer into structured barriers: mobility, transport, medication access, cost, communication, social support. Show the source sentence beside every extraction.</td>
+          <td>Create a clinical requirement, infer a medicine from a description, or decide urgency.</td>
+        </tr>
+        <tr>
+          <td>Rules and optimisation</td>
+          <td>Match each requirement to the competencies, equipment and services it needs, then search for the lowest-burden feasible plan against real availability.</td>
+          <td>Propose a visit nobody can staff, or assume a service exists locally without checking.</td>
+        </tr>
+        <tr>
+          <td>Human clinical oversight</td>
+          <td>Approve, change or reject the plan. Own the clinical decisions and the escalation pathway.</td>
+          <td>Be optional. No route goes live without a named clinician.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:36px">
+      <div class="innovation">
+        <div class="idx">01</div>
+        <div>
+          <h3>Barrier intelligence</h3>
+          <p>Why is this not happening? A short check-in, a structured answer, and the patient's own words kept next to the extracted barrier so anyone can audit the leap from sentence to data.</p>
+        </div>
+      </div>
+      <div class="innovation">
+        <div class="idx">02</div>
+        <div>
+          <h3>Care optimisation</h3>
+          <p>What would it take to deliver all of this? Requirements are mapped to competencies, equipment and services, then optimised for minimum patient burden, no duplicated staff time and clinical priority. Alternatives are shown, including the constraint that blocked the better option.</p>
+        </div>
+      </div>
+      <div class="innovation">
+        <div class="idx">03</div>
+        <div>
+          <h3>Completion accountability</h3>
+          <p>Did it actually happen? Six states, no shortcuts. Booked, attended and result received are all still open. Nothing closes until a clinician has reviewed it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">04 · The commitment</p>
+        <h2>No patient should disappear because a booking was made.</h2>
+      </div>
+      <div>
+        <p>Every outstanding requirement must hold one of three things. If it holds none, CareGap flags it as having no route to care. This is a product commitment, not a guarantee of clinical outcome.</p>
+      </div>
+    </div>
+    <div class="guarantee">
+      <div>
+        <span class="g-num">1</span>
+        <p>A confirmed route to completion: booked, with the right competence and equipment.</p>
+      </div>
+      <div>
+        <span class="g-num">2</span>
+        <p>A named person responsible for resolving the barrier, with a date attached.</p>
+      </div>
+      <div>
+        <span class="g-num">3</span>
+        <p>A documented clinical decision that the care is declined or no longer appropriate.</p>
+        <span class="g-flag">Otherwise: flagged, and counted.</span>
+      </div>
+    </div>
+    <p style="margin-top:22px;color:var(--ink-2);max-width:64ch">That changes the practice's question from “how many patients have outstanding appointments?” to “how many patients have outstanding care for which we have no workable plan?” The second number is the one a practice can act on.</p>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">05 · Safety and governance</p>
+        <h2>A time-critical symptom is not a queue item.</h2>
+      </div>
+      <div>
+        <p>The check-in must hand the patient to a clinically approved urgent pathway immediately, with advice and a named clinician owner, not wait for a routine staff response. That pathway needs designed rules, testing and clear ownership before any pilot.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Clinical safety</h3>
+        <p>Designed with a clinical safety framework, human approval and an identified pathway towards DCB0129 assurance and safe NHS deployment. Manufacturer and deploying organisation hold distinct responsibilities under DCB0129 and DCB0160. We do not claim compliance we have not achieved.</p>
+      </div>
+      <div class="card">
+        <h3>Data and integration</h3>
+        <p>This prototype runs on fictional records. Automatic identification of outstanding requirements needs integration with GP clinical systems, which needs information governance, data processing agreements and local assurance. That is the deployment pathway, not a completed feature.</p>
+      </div>
+      <div class="card">
+        <h3>What the AI is not allowed to do</h3>
+        <p>No inventing clinical requirements. No inferring a medicine from a colour or a nickname. No deciding urgency. No closing a requirement. No plan goes live without a named clinician and an audit entry.</p>
+      </div>
+      <div class="card">
+        <h3>Medication, precisely</h3>
+        <p>“Water tablets” is not a medicine. The workflow confirms the medicine against the authorised record or a human, establishes whether Ray has run out, stopped, or cannot get a repeat, then flags it to a practice professional. A practical barrier is kept distinct from possible clinical deterioration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="measures">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">06 · How we would prove it</p>
+        <h2>One headline number, four pilot measures.</h2>
+      </div>
+      <div>
+        <p>Not appointments booked. Not reminders sent. Not journeys theoretically avoided. The headline metric is the percentage of previously outstanding clinical requirements that reach documented, clinician-reviewed completion.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Care completion rate</h3><p>Share of outstanding requirements reaching clinician-reviewed completion within the review period.</p></div>
+      <div class="card"><h3>Time to completion</h3><p>Days from identification to closed, and the longest open requirement in the cohort.</p></div>
+      <div class="card"><h3>Patients with no feasible route</h3><p>Count and resolution rate. This is the measure nobody else reports.</p></div>
+      <div class="card"><h3>Staff minutes per completed requirement</h3><p>Whether consolidation genuinely reduces duplicated clinical and administrative time.</p></div>
+    </div>
+    <p style="margin-top:22px;color:var(--ink-2);max-width:66ch">Also measured: patient experience, and failed or abandoned delivery attempts. Scale is expressed per backlog-clearing cycle, not per year, until the annual flow of new and recurring requirements is established.</p>
+  </div>
+</section>
+
+<section id="questions" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">07 · The hard questions</p>
+        <h2>What a judge, a GP or a commissioner will ask.</h2>
+      </div>
+      <div><p>Short answers, no hand-waving.</p></div>
+    </div>
+    <div class="qa">
+      <details open>
+        <summary>Why can't a GP practice already do this?</summary>
+        <div class="a">Existing systems identify outstanding tasks. CareGap connects three things that currently live in different places: the patient's practical barriers, the resource each clinical requirement actually needs, and the staff and equipment available. The output is a delivery plan with an owner, not another list.</div>
+      </details>
+      <details>
+        <summary>Why does it need AI at all?</summary>
+        <div class="a">To interpret unstructured patient answers and to explain a plan in language a patient and a clinician can both check. Clinical constraints, competencies and urgency live in a deterministic rules layer. The model never decides what care is required.</div>
+      </details>
+      <details>
+        <summary>How do you get GP data?</summary>
+        <div class="a">Start with a controlled prototype on fictional records, as here. The intended pathway is integration with existing clinical systems under information governance agreements. We will not claim seamless integration until it is demonstrated.</div>
+      </details>
+      <details>
+        <summary>Who pays?</summary>
+        <div class="a">Initially a practice, PCN or commissioner with responsibility for access and for completing outstanding care. That buyer hypothesis needs discovery, not assertion.</div>
+      </details>
+      <details>
+        <summary>Does this not just add work to general practice?</summary>
+        <div class="a">It adds a planning step and removes coordination work. The measure is staff minutes per completed requirement, plus the number of duplicated visits avoided. If that does not fall, the product is not working.</div>
+      </details>
+      <details>
+        <summary>What happens when no staff are available?</summary>
+        <div class="a">The engine says so. It shows which competence is missing, offers the feasible split option, and keeps a named owner on the barrier. It never proposes a service that does not exist locally.</div>
+      </details>
+      <details>
+        <summary>How do you prove it works?</summary>
+        <div class="a">Percentage of previously outstanding requirements reaching documented clinician review, with time to completion and staff minutes as supporting measures. Health outcome claims come later, if at all.</div>
+      </details>
+      <details>
+        <summary>What is explicitly out of scope?</summary>
+        <div class="a">Diagnosis, triage of clinical risk, replacing clinical judgement, predicting deterioration, and serving every barrier for every patient on day one. The initial population is mobility-limited patients with multimorbidity.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#top" style="margin-bottom:12px"><span class="mark"></span>CareGap</a>
+      <p>CareGap is an intelligent care-completion engine that turns missed healthcare into clinically approved, practical delivery plans. This is a competition prototype. All patients, figures and practices are fictional. No clinical claims are made. Any deployment requires clinical safety assurance, information governance and local approval.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#product">Demo</a>
+      <a href="#engine">Engine</a>
+      <a href="#safety">Safety</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
